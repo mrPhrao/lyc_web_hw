@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <title>
+        Public {{profile_user.username}}'s profile
+    </title>
+    <head>
+    <h1>{{ profile_user.first_name }}'s wishes</h1>
+
+    {% if user.is_authenticated %}
+        {% if user != profile_user %}
+            {% if is_following %}
+                <a href="{% url 'unfollowUser' username=profile_user.username %}">Unfollow</a>
+            {% else %}
+                <a href="{% url 'followUser' username=profile_user.username %}">Follow</a>
+            {% endif %}
+        {% else %}
+            <p>This is you</p>
+        {% endif %}
+    {% endif %}
+    </head>
+    <body>
+        {% if wishes %}
+        {% for wish in wishes %}
+        <hr>
+        <div>
+            <h2> {{wish.title}} </h2>
+            <p> {{wish.comment}} </p>
+            <h3> {{wish.price}} </h3>
+            <p>
+                {% if wish.is_public %}
+                Public
+                {% else %}
+                Private
+                {% endif %}
+            </p>
+        </div>
+        <hr>
+        {% endfor %}
+        {%else%}
+            <p>{{profile_user.username}} has no public wishes </p>
+        {% endif %}
+        <a href="{% url 'home' %}">Home</a>
+    </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if edit_mode %}Edit Event{% else %}Create Event{% endif %}</title>
+</head>
+<body>
+    <h2>{% if edit_mode %}Edit Event{% else %}Create Event{% endif %}</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <p>
+            <label>Title:</label>
+            <input type="text" name="title" value="{{ event.title|default:'' }}" required>
+        </p>
+
+        <p>
+            <label>Comment:</label>
+            <textarea name="comment" rows="4" cols="50">{{ event.comment|default:'' }}</textarea>
+        </p>
+
+        <p>
+            <label>Picture:</label>
+            <input type="file" name="pic">
+            {% if edit_mode and event.pic %}
+                <br><small>Current: <img src="{{ event.pic.url }}" width="50"></small>
+            {% endif %}
+        </p>
+
+        <p>
+            <label>Max people:</label>
+            <input type="number" name="max_people" value="{{ event.max_people|default:'' }}" min="1" required>
+        </p>
+
+        <button type="submit">{% if edit_mode %}Save Changes{% else %}Create{% endif %}</button>
+    </form>
+
+    <p><a href="{% url 'profile' %}">Cancel</a></p>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <title>
+        Wishes {{category}}
+    </title>
+    <body>
+        <h2>Public wishes</h2>
+        {% if public_wishes %}
+        {% for public_wish in public_wishes %}
+        <p> {{public_wish.title}}</p>
+        {% endfor %}
+        {% else %}
+        <p>There are no public wishes</p>
+        {% endif %}
+
+        <hr>
+
+        <h2>Private wishes</h2>
+        {% if private_wishes %}
+            {% for wish in private_wishes %}
+                {% if sess_user.is_authenticated and sess_user in wish.user.followers.all %}
+                    <p>{{ wish.title }} by {{ wish.user.username }}</p>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <p>No private wishes in this category</p>
+        {% endif %}
+
+        <hr>
+        <h1>LINKS (ya eshe ne sdelal ih)</h1>
+        <a href="{% url 'wishesByCategory' category='Education' %}">Education</a>
+        <a href="{% url 'wishesByCategory' category='Clothes' %}">Clothes</a>
+        <a href="{% url 'wishesByCategory' category='Electronics' %}">Electronics</a>
+        <a href="{% url 'wishesByCategory' category='Books' %}">Books</a>
+        <a href="{% url 'wishesByCategory' category='Travel' %}">Travel</a>
+        <a href="{% url 'wishesByCategory' category='Tickets' %}">Tickets</a>
+        <a href="{% url 'wishesByCategory' category='Games' %}">Games</a>
+        <a href="{% url 'wishesByCategory' category='Gift_Cards' %}">Gift Cards</a>
+        <a href="{% url 'wishesByCategory' category='Other' %}">Other</a>
+        <a href="{% url 'allWishes'}">All public wishes</a>
+        <p><a href="{% url 'home' %}">Home</a></p>
+    </body>
+</html>

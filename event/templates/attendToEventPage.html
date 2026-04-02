@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <title>
+        Attend event
+    </title>
+    <body>
+        {% if event.cur_people < event.max_people %}
+        {% if sess_user == master %}
+        <h1>This is your event, tf u doing here?</h1>
+        {% else %}
+        <h1>You are about to attend event.</h1>
+        <p>We sent notification to master about your will to attend.</p>
+        <p>Soon he will read this notification and accept you </p>
+        {% endif %}
+        {% else %}
+        <p>Sorry, event is already full</p>
+        {% endif %}
+
+        <p>Sum debug shyt</p>
+        <p> {{event.title}} </p>
+        <p> {{event.comment}} </p>
+        <p> {{event.cur_people}}/{{event.max_people}} people</p>
+
+        <a href="{% url 'home' %}">Home</a>
+    </body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+
+    <h1>Hello, {{ user.first_name }}!</h1>
+
+    {% if not user.tg_linked %}
+        <h3>You should link telegram to get notifications from website!</h3>
+        <a href="{% url 'linkTg' username=user.username %}" target="_blank" rel="noopener noreferrer">You can do it here!</a>
+    {% endif %}
+    <a href="{% url 'editProfile' %}">Edit data</a>
+</head>
+<body>
+
+    <p>Followers: {{ user.followers.count }} DEBUG SHYT {{user.followers.all}} </p>
+    <p>Following: {{ user.following.count }} DEBUG SHYT {{user.following.all}} </p>
+    <p>
+        <a href="{% url 'home' %}">Home Page</a>
+    </p>
+
+    {% if wishes %}
+        <h2>Your wishes:</h2>
+        <ul>
+        {% for wish in wishes %}
+            <li>
+                <strong>Title : {{ wish.title }}</strong>
+                {% if wish.comment %}
+                    <p>Comment : {{ wish.comment }}</p>
+                {% endif %}
+                {% if wish.price %}
+                    <p>Price: {{ wish.price }}</p>
+                {% endif %}
+                {% if wish.url %}
+                <p> Link: <a href="{{ wish.url }}" target="_blank"> {{wish.url}}</a></p>
+                {% endif %}
+                {% if wish.pic %}
+                    <p><img src="{{ wish.pic.url }}" alt="{{ wish.title }}" width="100"></p>
+                {% endif %}
+                <small>Added: {{ wish.created_at|date:"d.m.Y H:i" }}</small>
+                <p>Status: {% if wish.is_public %}Public{% else %}Private{% endif %}</p>
+                <p><a href="{% url 'editWish' wish_id=wish.id %}">Edit</a></p>
+                <p><a href="{% url 'deleteWish' wish_id=wish.id %}" onclick="return confirm('Delete this wish?')">Delete</a></p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have no wishes yet.</p>
+    {% endif %}
+
+    <p><a href="{% url 'createWish' %}">+ Add new wish</a></p>
+
+    {% if events %}
+    <p>You have events coming</p>
+    {% for event in events %}
+    <hr>
+    <h3> {{event.title}} </h3>
+    <p><a href="{% url 'editEvent' event_id=event.id %}">Edit</a></p>
+    <form method="post" action="{% url 'deleteEvent' event_id=event.id %}" style="display: inline;">
+        {% csrf_token %}
+        <select name="reason">
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+        <button type="submit" onclick="return confirm('Delete this event?')">Delete</button>
+    </form>
+    <hr>
+    {% endfor %}
+    {% else %}
+    <p> You have no event coming</p>
+    {% endif %}
+    <p> <a href="{% url 'createEvent' %}">+ Add event</a></p>
+
+</body>
+</html>

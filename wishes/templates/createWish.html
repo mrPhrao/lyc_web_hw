@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if edit_mode %}Edit Wish{% else %}Create Wish{% endif %}</title>
+</head>
+<body>
+    <h2>{% if edit_mode %}Edit Wish{% else %}Create Wish{% endif %}</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <p>
+            <label>Title:</label>
+            <input type="text" name="title" value="{{ wish.title|default:'' }}" required>
+        </p>
+
+        <p>
+            <label>Comment:</label>
+            <textarea name="comment" rows="4", cols="50">{{ wish.comment|default:'' }}</textarea>
+        </p>
+
+        <p>
+            <label>Category:</label>
+            <select name="category">
+                <option value="Education" {% if wish.category == 'Education' %}selected{% endif %}>Education</option>
+                <option value="Clothes" {% if wish.category == 'Clothes' %}selected{% endif %}>Clothes</option>
+                <option value="Electronics" {% if wish.category == 'Electronics' %}selected{% endif %}>Electronics</option>
+                <option value="Books" {% if wish.category == 'Books' %}selected{% endif %}>Books</option>
+                <option value="Travel" {% if wish.category == 'Travel' %}selected{% endif %}>Travel</option>
+                <option value="Tickets" {% if wish.category == 'Tickets' %}selected{% endif %}>Tickets</option>
+                <option value="Games" {% if wish.category == 'Games' %}selected{% endif %}>Games</option>
+                <option value="Pets" {% if wish.category == 'Pets' %}selected{% endif %}>Pets</option>
+                <option value="Gift_Cards" {% if wish.category == 'Gift_Cards' %}selected{% endif %}>Gift Cards</option>
+                <option value="Other" {% if wish.category == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Price:</label>
+            <input type="text" name="price" value="{{ wish.price|default:'' }}">
+        </p>
+
+        <p>
+            <label>Picture:</label>
+            <input type="file" name="pic">
+            {% if edit_mode and wish.pic %}
+                <br><small>Current: <img src="{{ wish.pic.url }}" width="50"></small>
+            {% endif %}
+        </p>
+
+        <p>
+            <label>URL:</label>
+            <input type="url" name="url" value="{{ wish.url|default:'' }}">
+        </p>
+
+        <p>
+            <label>
+                <input type="checkbox" name="is_public" {% if wish.is_public %}checked{% endif %}>
+                Make public (everyone will see it)
+            </label>
+        </p>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a href="{% url 'profile' %}">Cancel</a></p>
+</body>
+</html>
+
+
+
+
+

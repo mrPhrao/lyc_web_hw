@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Dates - {{ event.title }}</title>
+</head>
+<body>
+    <h2>Add dates for {{ event.title }}</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label>Date:</label>
+            <input type="datetime-local" name="date" required>
+        </p>
+        <button type="submit">Add Date</button>
+    </form>
+    
+    <h3>Existing dates:</h3>
+    <ul>
+    {% for date in dates %}
+        <li>{{ date.date|date:"d.m.Y H:i" }}</li>
+    {% empty %}
+        <li>No dates yet</li>
+    {% endfor %}
+    </ul>
+    
+    <p><a href="{% url 'profile' %}">Finish</a></p>
+</body>
+</html>

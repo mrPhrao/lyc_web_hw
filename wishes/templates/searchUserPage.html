@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search</title>
+</head>
+<body>
+    <form method="get">
+        <input type="text" name="q" placeholder="Input username..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    {% if users %}
+        {% for user in users %}
+            <div>
+                <p>{{ user.username }} 
+                    <a href="{% url 'showUser' username=user.username %}">View Profile</a>
+                </p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>{% if query %}No users found for "{{ query }}"{% else %}No users yet{% endif %}</p>
+    {% endif %}
+    <a href="{% url 'home' %}">Home</a>
+</body>
+</html>

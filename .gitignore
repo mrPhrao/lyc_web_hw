@@ -1,0 +1,25 @@
+# Secrets
+.env
+local_settings.py
+
+# Virtual Environment
+.venv/
+venv/
+
+# Database
+db.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Media & Static (optional)
+media/
+staticfiles/
+
+# IDE
+.vscode/
+.idea/
+
+# environment
+.env

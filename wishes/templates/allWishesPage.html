@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Wishes</title>
+</head>
+<body>
+    <h1>All public wishes</h1>
+
+    <hr>
+    {% if wishes %}
+        {% for wish in wishes %}
+            <div>
+                <h3>{{ wish.title }}</h3>
+                <p>by: {{ wish.user.username }}</p>
+                
+                {% if wish.comment %}
+                    <p>{{ wish.comment }}</p>
+                {% endif %}
+                
+                {% if wish.price %}
+                    <p>Price: {{ wish.price }}</p>
+                {% endif %}
+                
+                {% if wish.url %}
+                    <a href="{{ wish.url }}" target="_blank">Link</a>
+                {% endif %}
+                
+                {% if wish.pic %}
+                    <p><img src="{{ wish.pic.url }}" width="100"></p>
+                {% endif %}
+                
+                <small>Added: {{ wish.created_at|date:"d.m.Y H:i" }}</small>
+            </div>
+        <hr>
+        {% endfor %}
+    {% else %}
+        <p>No public wishes yet.</p>
+    {% endif %}
+
+
+    <h1> There are links</h1>
+    <a href="{% url 'wishesByCategory' category='Education' %}">Education</a>
+    <a href="{% url 'wishesByCategory' category='Clothes' %}">Clothes</a>
+    <a href="{% url 'wishesByCategory' category='Electronics' %}">Electronics</a>
+    <a href="{% url 'wishesByCategory' category='Books' %}">Books</a>
+    <a href="{% url 'wishesByCategory' category='Travel' %}">Travel</a>
+    <a href="{% url 'wishesByCategory' category='Tickets' %}">Tickets</a>
+    <a href="{% url 'wishesByCategory' category='Games' %}">Games</a>
+    <a href="{% url 'wishesByCategory' category='Gift_Cards' %}">Gift Cards</a>
+    <a href="{% url 'wishesByCategory' category='Other' %}">Other</a>
+    <p><a href="{% url 'home' %}">Home</a></p>
+</body>
+</html>

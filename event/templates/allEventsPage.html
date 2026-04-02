@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <title>
+        All events
+    </title>
+    <head>
+        <h1>Here are all the events</h1>
+    </head>
+    <body>
+        {% if events %}
+        {% for event in events %}<p>
+            <h3> {{event.title}} </h3>
+            by {{event.master}}
+        </p>
+        <p> {{event.comment}} </p>
+        <p> {{event.cur_people}}/{{event.max_people}}</p>
+        <p> Soon there will be func to attend this </p>
+        <a href="{% url 'attendToEvent' event_id=event.id %}">Attend</a>
+        {% endfor %}
+        {% else %}
+        Still no events ...
+        {% endif %}
+        <p> <a href="{% url 'home' %}">Home</a> </p>
+
+    </body>
+</html>

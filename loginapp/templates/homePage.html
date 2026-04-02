@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+<body>
+    <h2>This is our home page!</h2>
+    
+    {% if request.user.is_authenticated %}
+        <p>You are logged in as {{ request.user.username }}</p>
+        <p>
+            <a href="{% url 'profile' %}">Your profile </a>
+        </p>
+    {% else %}
+        <p>Perhaps you want to log in or register?</p>
+        <p>
+            <label>Log in:</label>
+            <a href="{% url 'login' %}">Log in</a>
+        </p>
+        <p>
+            <label>Register:</label>
+            <a href="{% url 'register' %}">Register</a>
+        </p>
+    {% endif %}
+    
+    <p><a href="{% url 'allWishes' %}">All public wishes here!</a></p>
+    <p>Perhaps you want to find user?</p>
+    <p>
+        <label>Search for username:</label>
+        <a href="{% url 'searchUser' %}">Search users here!</a>
+    </p>
+    
+    {% if request.user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    {% endif %}
+    <p>
+        <label>
+            See all events here:
+            <a href="{% url 'allEvents' %}">All current events</a>
+        </label>
+    </p>
+    
+    <p>Other funcs are still under development</p>
+</body>
+</html>

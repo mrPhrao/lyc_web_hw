@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <h2>Dear {{request.user.username}}!</h2>
+    </head>
+    <body>
+        <p>To do this you need to link your telegram first!</p>
+        <label>
+            You can do it here:
+        </label>
+        <a href="{% url 'linkTg' username=request.user.username %}">Link Tg</a>
+    </body>
+</html>

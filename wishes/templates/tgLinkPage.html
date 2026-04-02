@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Link Telegram</title>
+    <style>
+        .code-box {
+            background-color: #f0f0f0;
+            padding: 15px;
+            font-size: 24px;
+            font-family: monospace;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .code-box:hover {
+            background-color: #e0e0e0;
+        }
+        .copied-message {
+            color: green;
+            display: none;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <p>Soon {{ profile_user.first_name }} ...</p>
+    
+    <p>Here's your private code:</p>
+    <div onclick="copyCode()" class="code-box" id="codeBox">
+        {{ profile_user.tg_temp_code }}
+    </div>
+    <span id="copiedMsg" class="copied-message">Copied!</span>
+    
+    <p><a href="https://t.me/my_wish_notification_bot" target="_blank">Here's the bot</a></p>
+    
+    <script>
+        function copyCode() {
+            const code = document.getElementById('codeBox').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const msg = document.getElementById('copiedMsg');
+                msg.style.display = 'inline';
+                setTimeout(() => {
+                    msg.style.display = 'none';
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
